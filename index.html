@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wissen.AI — Learning AI/ML From Scratch</title>
+  <meta name="description" content="Deep dives into AI and Machine Learning, explained from scratch. Articles on ML basics, deep learning, math, Python, NLP, and more.">
+  <meta name="keywords" content="AI, machine learning, deep learning, neural networks, Python, NLP, computer vision, learn AI">
+  <meta property="og:title" content="Wissen.AI — Learning AI/ML From Scratch">
+  <meta property="og:description" content="Deep dives into AI and Machine Learning, explained clearly from first principles.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress-bar" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100"></div>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar__inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="navbar__logo" aria-label="Wissen.AI — Home">
+      <div class="navbar__logo-icon" aria-hidden="true">🧠</div>
+      <span class="navbar__logo-text">Wissen<span class="highlight">.AI</span></span>
+    </a>
+
+    <!-- Nav Links -->
+    <div class="navbar__nav" role="menubar">
+
+      <!-- Categories Dropdown -->
+      <div class="dropdown-wrapper" role="none">
+        <button class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false" id="categories-btn">
+          Categories
+          <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+
+        <div class="dropdown-menu" role="menu" aria-labelledby="categories-btn">
+          <a href="categories.html#ml-basics"    class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🧠</div>ML Basics</a>
+          <a href="categories.html#deep-learning" class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🔥</div>Deep Learning</a>
+          <a href="categories.html#math"          class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">∑</div>Math for ML</a>
+          <a href="categories.html#python"        class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🐍</div>Python &amp; Tools</a>
+          <a href="categories.html#nlp"           class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">💬</div>NLP</a>
+          <a href="categories.html#cv"            class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">👁️</div>Computer Vision</a>
+          <a href="categories.html#projects"      class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🚀</div>Projects</a>
+          <a href="categories.html#general"       class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">📝</div>General</a>
+        </div>
+      </div>
+
+      <a href="categories.html" class="nav-link" role="menuitem">Topics</a>
+      <a href="#about"          class="nav-link" role="menuitem">About</a>
+    </div>
+
+    <!-- Actions -->
+    <div class="navbar__actions" role="toolbar" aria-label="Site utilities">
+      <button class="icon-btn" id="search-btn" aria-label="Search articles — Ctrl+K" title="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+      <a href="#" class="icon-btn" aria-label="RSS feed" title="RSS Feed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/>
+          <circle cx="5" cy="19" r="1" fill="currentColor"/>
+        </svg>
+      </a>
+      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     SEARCH MODAL
+============================================================ -->
+<div class="search-modal-overlay" role="dialog" aria-label="Search articles" aria-modal="true">
+  <div class="search-modal">
+    <div class="search-input-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="search" class="search-input" id="search-input" placeholder="Search articles…" aria-label="Search articles" autocomplete="off" spellcheck="false">
+      <kbd style="font-size:.7rem;color:var(--text-muted);background:var(--bg-tertiary);padding:.2rem .45rem;border-radius:5px;border:1px solid var(--border-subtle);font-family:var(--font-mono)">ESC</kbd>
+    </div>
+    <div class="search-results" role="list"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" aria-labelledby="hero-heading">
+  <!-- Stars -->
+  <div class="hero__stars" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="hero__content">
+    <div class="hero__tag" aria-label="Site purpose">
+      <span aria-hidden="true">📡</span>
+      Learning AI/ML From Scratch
+    </div>
+    <h1 class="hero__title" id="hero-heading">
+      Understand AI,<br>One Concept at a Time
+    </h1>
+    <p class="hero__subtitle">
+      Deep dives into machine learning and AI — explained clearly, built from first principles. No shortcuts, no magic.
+    </p>
+    <a href="#latest" class="hero__cta" aria-label="Browse the latest articles">
+      Read Articles
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M7 17L17 7M17 7H7M17 7v10"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Mountain Layers (SVG, animated via CSS) -->
+  <div class="hero__mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="300">
+      <defs>
+        <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e2d52"/>
+          <stop offset="100%" stop-color="#1a2648"/>
+        </linearGradient>
+        <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#16213e"/>
+          <stop offset="100%" stop-color="#121b36"/>
+        </linearGradient>
+      </defs>
+      <!-- Layer 1 — Back peaks, tallest -->
+      <path class="mountain-layer" fill="url(#m1)"
+        d="M0,215 C60,200 100,178 160,188 C220,198 260,162 330,148
+           C400,134 450,165 510,152 C570,139 610,118 680,108
+           C750,98  800,128 870,118 C940,108 980,138 1050,125
+           C1120,112 1170,145 1240,135 C1310,125 1370,155 1440,148
+           L1440,300 L0,300 Z"/>
+      <!-- Layer 2 -->
+      <path class="mountain-layer" fill="url(#m2)"
+        d="M0,240 C80,222 140,238 220,220 C300,202 360,228 450,215
+           C530,202 590,225 680,215 C760,205 820,228 910,218
+           C990,208 1060,232 1150,222 C1230,212 1310,235 1380,225
+           L1440,228 L1440,300 L0,300 Z"/>
+      <!-- Layer 3 -->
+      <path class="mountain-layer" fill="#0f1829"
+        d="M0,262 C100,248 180,260 290,245 C390,232 480,255 600,245
+           C700,235 790,255 910,248 C1010,241 1110,260 1230,252
+           L1440,255 L1440,300 L0,300 Z"/>
+      <!-- Layer 4 — Front, same as bg for seamless join -->
+      <path class="mountain-layer" fill="#0d1117"
+        d="M0,278 C150,268 270,278 400,265 C530,252 660,272 790,265
+           C920,258 1040,275 1170,268 C1290,261 1380,275 1440,270
+           L1440,300 L0,300 Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     LATEST ARTICLES
+============================================================ -->
+<section class="section" id="latest" aria-labelledby="latest-title">
+  <div class="section__inner">
+    <header class="section__header">
+      <span class="section__label" aria-hidden="true">Fresh out the oven</span>
+      <h2 class="section__title" id="latest-title">Latest Articles</h2>
+      <p class="section__subtitle">New concepts, explained from scratch. Published regularly.</p>
+    </header>
+
+    <div class="articles-grid" role="list">
+
+      <a href="article.html" class="article-card" role="listitem" id="card-ml-basics">
+        <span class="article-card__category cat-ml-basics" aria-label="Category: ML Basics">🧠 ML Basics</span>
+        <h3 class="article-card__title">What is Machine Learning? From Confusion to Clarity</h3>
+        <p class="article-card__excerpt">Machine learning sounds intimidating — but it's not magic. Let's strip it down to the core idea: teaching computers to learn from data, without explicit programming.</p>
+        <div class="article-card__footer">
+          <div class="article-card__meta">
+            <span>July 10, 2026</span>
+            <span class="article-card__meta-sep" aria-hidden="true"></span>
+            <span>8 min read</span>
+          </div>
+          <span class="article-card__read-more" aria-hidden="true">Read →</span>
+        </div>
+      </a>
+
+      <a href="article.html" class="article-card" role="listitem" id="card-neural-networks">
+        <span class="article-card__category cat-deep-learning" aria-label="Category: Deep Learning">🔥 Deep Learning</span>
+        <h3 class="article-card__title">How Neural Networks Actually Work — No Black Box</h3>
+        <p class="article-card__excerpt">Everyone talks about neural networks but few explain how they work. Let's build one neuron by neuron — from the math to working Python code.</p>
+        <div class="article-card__footer">
+          <div class="article-card__meta">
+            <span>July 5, 2026</span>
+            <span class="article-card__meta-sep" aria-hidden="true"></span>
+            <span>12 min read</span>
+          </div>
+          <span class="article-card__read-more" aria-hidden="true">Read →</span>
+        </div>
+      </a>
+
+      <a href="article.html" class="article-card" role="listitem" id="card-linear-algebra">
+        <span class="article-card__category cat-math" aria-label="Category: Math for ML">∑ Math for ML</span>
+        <h3 class="article-card__title">Linear Algebra for ML: The Only Guide You Need</h3>
+        <p class="article-card__excerpt">Vectors, matrices, dot products — these are the language of machine learning. Let's learn exactly what you need and nothing more, with visual intuition first.</p>
+        <div class="article-card__footer">
+          <div class="article-card__meta">
+            <span>June 28, 2026</span>
+            <span class="article-card__meta-sep" aria-hidden="true"></span>
+            <span>10 min read</span>
+          </div>
+          <span class="article-card__read-more" aria-hidden="true">Read →</span>
+        </div>
+      </a>
+
+      <a href="article.html" class="article-card" role="listitem" id="card-python">
+        <span class="article-card__category cat-python" aria-label="Category: Python & Tools">🐍 Python &amp; Tools</span>
+        <h3 class="article-card__title">Python for AI: Setting Up Your First ML Environment</h3>
+        <p class="article-card__excerpt">Before training models, we need the right tools. Conda, Jupyter, NumPy, Pandas — let's get everything installed, configured, and ready to go.</p>
+        <div class="article-card__footer">
+          <div class="article-card__meta">
+            <span>June 20, 2026</span>
+            <span class="article-card__meta-sep" aria-hidden="true"></span>
+            <span>6 min read</span>
+          </div>
+          <span class="article-card__read-more" aria-hidden="true">Read →</span>
+        </div>
+      </a>
+
+      <a href="article.html" class="article-card" role="listitem" id="card-gradient-descent">
+        <span class="article-card__category cat-deep-learning" aria-label="Category: Deep Learning">🔥 Deep Learning</span>
+        <h3 class="article-card__title">Gradient Descent: How AI Models Actually Learn</h3>
+        <p class="article-card__excerpt">Gradient descent is the engine behind all neural network training. Here's a visual, intuitive explanation of how models minimise loss through iteration.</p>
+        <div class="article-card__footer">
+          <div class="article-card__meta">
+            <span>June 8, 2026</span>
+            <span class="article-card__meta-sep" aria-hidden="true"></span>
+            <span>9 min read</span>
+          </div>
+          <span class="article-card__read-more" aria-hidden="true">Read →</span>
+        </div>
+      </a>
+
+      <a href="article.html" class="article-card" role="listitem" id="card-first-model">
+        <span class="article-card__category cat-projects" aria-label="Category: Projects">🚀 Projects</span>
+        <h3 class="article-card__title">Building Your First ML Model in 30 Minutes</h3>
+        <p class="article-card__excerpt">Enough theory. Let's build something real — a classifier that predicts whether an email is spam or not, written from scratch with scikit-learn.</p>
+        <div class="article-card__footer">
+          <div class="article-card__meta">
+            <span>June 15, 2026</span>
+            <span class="article-card__meta-sep" aria-hidden="true"></span>
+            <span>15 min read</span>
+          </div>
+          <span class="article-card__read-more" aria-hidden="true">Read →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CATEGORIES
+============================================================ -->
+<section class="section" style="padding-top:0" aria-labelledby="cats-title">
+  <div class="section__inner">
+    <header class="section__header reveal">
+      <span class="section__label" aria-hidden="true">Browse by topic</span>
+      <h2 class="section__title" id="cats-title">All Categories</h2>
+      <p class="section__subtitle">From math fundamentals to real-world ML projects</p>
+    </header>
+
+    <div class="categories-grid" role="list">
+
+      <a href="categories.html#ml-basics" class="category-card reveal" role="listitem" id="cat-link-ml-basics">
+        <div class="category-card__icon" style="background:rgba(167,139,250,.12)" aria-hidden="true">🧠</div>
+        <div class="category-card__info">
+          <div class="category-card__name">ML Basics</div>
+          <div class="category-card__count">5 articles</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="categories.html#deep-learning" class="category-card reveal" role="listitem" id="cat-link-deep">
+        <div class="category-card__icon" style="background:rgba(251,146,60,.12)" aria-hidden="true">🔥</div>
+        <div class="category-card__info">
+          <div class="category-card__name">Deep Learning</div>
+          <div class="category-card__count">4 articles</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="categories.html#math" class="category-card reveal" role="listitem" id="cat-link-math">
+        <div class="category-card__icon" style="background:rgba(34,211,238,.12);font-size:1.5rem" aria-hidden="true">∑</div>
+        <div class="category-card__info">
+          <div class="category-card__name">Math for ML</div>
+          <div class="category-card__count">3 articles</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="categories.html#python" class="category-card reveal" role="listitem" id="cat-link-python">
+        <div class="category-card__icon" style="background:rgba(74,222,128,.12)" aria-hidden="true">🐍</div>
+        <div class="category-card__info">
+          <div class="category-card__name">Python &amp; Tools</div>
+          <div class="category-card__count">3 articles</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="categories.html#nlp" class="category-card reveal" role="listitem" id="cat-link-nlp">
+        <div class="category-card__icon" style="background:rgba(244,114,182,.12)" aria-hidden="true">💬</div>
+        <div class="category-card__info">
+          <div class="category-card__name">NLP</div>
+          <div class="category-card__count">2 articles</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="categories.html#cv" class="category-card reveal" role="listitem" id="cat-link-cv">
+        <div class="category-card__icon" style="background:rgba(251,191,36,.12)" aria-hidden="true">👁️</div>
+        <div class="category-card__info">
+          <div class="category-card__name">Computer Vision</div>
+          <div class="category-card__count">2 articles</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="categories.html#projects" class="category-card reveal" role="listitem" id="cat-link-projects">
+        <div class="category-card__icon" style="background:rgba(239,68,68,.12)" aria-hidden="true">🚀</div>
+        <div class="category-card__info">
+          <div class="category-card__name">Projects</div>
+          <div class="category-card__count">2 articles</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="categories.html#general" class="category-card reveal" role="listitem" id="cat-link-general">
+        <div class="category-card__icon" style="background:rgba(156,163,175,.12)" aria-hidden="true">📝</div>
+        <div class="category-card__info">
+          <div class="category-card__name">General</div>
+          <div class="category-card__count">1 article</div>
+        </div>
+        <svg class="category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section class="section" id="about" style="padding-top:0" aria-labelledby="about-title">
+  <div class="section__inner">
+    <div class="reveal" style="
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 2.75rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    ">
+      <div aria-hidden="true" style="
+        width:100px; height:100px; border-radius:50%;
+        background: linear-gradient(135deg, var(--purple-600), var(--pink-bright));
+        display:flex; align-items:center; justify-content:center;
+        font-size:3rem; flex-shrink:0;
+        box-shadow: 0 0 50px rgba(124,58,237,.35);
+      ">🧑‍💻</div>
+
+      <div style="flex:1; min-width:260px;">
+        <h2 id="about-title" style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.625rem;">
+          Hi, I'm Aman 👋
+        </h2>
+        <p style="color:var(--text-secondary);line-height:1.78;font-size:.9375rem;">
+          I'm learning AI and machine learning from scratch — and documenting <em>everything</em> I learn along the way. This blog is my public learning journal, written clearly enough that I'd understand it on day one.
+        </p>
+        <p style="color:var(--text-secondary);line-height:1.78;font-size:.9375rem;margin-top:.75rem;">
+          I believe the best way to truly understand something is to <strong style="color:var(--text-primary)">teach it</strong>. So here I am.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__logo">
+      Wissen<span style="background:linear-gradient(120deg,var(--purple-500),var(--pink-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">.AI</span>
+    </div>
+    <p class="footer__desc">Learning AI/ML from scratch, one article at a time.</p>
+    <nav class="footer__links" aria-label="Footer navigation">
+      <a href="index.html"      class="footer__link">Home</a>
+      <a href="categories.html" class="footer__link">Categories</a>
+      <a href="#about"          class="footer__link">About</a>
+    </nav>
+    <p class="footer__copy">© 2026 Wissen.AI &middot; Built with curiosity ❤️</p>
+  </div>
+</footer>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>

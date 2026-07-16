@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="article-id" content="what-is-machine-learning">
+  <title>What is Machine Learning? From Confusion to Clarity — Wissen.AI</title>
+  <meta name="description" content="Machine learning sounds intimidating — but it's not magic. Let's strip it down to the core idea: teaching computers to learn from data, without explicit programming.">
+  <meta property="og:title" content="What is Machine Learning? From Confusion to Clarity">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/article.css">
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"></div>
+
+<!-- ============================================================
+     NAVBAR  (always dark on article pages)
+============================================================ -->
+<nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo" aria-label="Wissen.AI — Home">
+      <div class="navbar__logo-icon" aria-hidden="true">🧠</div>
+      <span class="navbar__logo-text">Wissen<span class="highlight">.AI</span></span>
+    </a>
+
+    <div class="navbar__nav" role="menubar">
+      <div class="dropdown-wrapper">
+        <button class="nav-link" role="menuitem" aria-haspopup="true" aria-expanded="false" id="categories-btn">
+          Categories
+          <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="dropdown-menu" role="menu" aria-labelledby="categories-btn">
+          <a href="categories.html#ml-basics"    class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🧠</div>ML Basics</a>
+          <a href="categories.html#deep-learning" class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🔥</div>Deep Learning</a>
+          <a href="categories.html#math"          class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">∑</div>Math for ML</a>
+          <a href="categories.html#python"        class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🐍</div>Python &amp; Tools</a>
+          <a href="categories.html#nlp"           class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">💬</div>NLP</a>
+          <a href="categories.html#cv"            class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">👁️</div>Computer Vision</a>
+          <a href="categories.html#projects"      class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">🚀</div>Projects</a>
+          <a href="categories.html#general"       class="dropdown-item" role="menuitem"><div class="dropdown-item__icon" aria-hidden="true">📝</div>General</a>
+        </div>
+      </div>
+      <a href="categories.html" class="nav-link" role="menuitem">Topics</a>
+      <a href="index.html#about" class="nav-link" role="menuitem">About</a>
+    </div>
+
+    <div class="navbar__actions">
+      <button class="icon-btn" id="search-btn" aria-label="Search articles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+      <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Search Modal -->
+<div class="search-modal-overlay" role="dialog" aria-label="Search articles" aria-modal="true">
+  <div class="search-modal">
+    <div class="search-input-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color:var(--text-muted);flex-shrink:0;" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="search" class="search-input" id="search-input" placeholder="Search articles…" aria-label="Search" autocomplete="off">
+      <kbd style="font-size:.7rem;color:var(--text-muted);background:var(--bg-tertiary);padding:.2rem .45rem;border-radius:5px;border:1px solid var(--border-subtle)">ESC</kbd>
+    </div>
+    <div class="search-results" role="list"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ARTICLE HERO
+============================================================ -->
+<header class="article-hero" role="banner">
+  <div class="article-hero__stars" aria-hidden="true"></div>
+
+  <div class="article-hero__content">
+    <a href="categories.html#ml-basics" class="article-hero__category cat-ml-basics" aria-label="Filed under ML Basics">
+      🧠 ML Basics
+    </a>
+    <h1 class="article-hero__title">
+      What is Machine Learning?<br>From Confusion to Clarity
+    </h1>
+    <p class="article-hero__subtitle">
+      Machine learning sounds intimidating — but it's not magic. Let's strip it down to the core idea and build real intuition from scratch.
+    </p>
+    <div class="article-hero__meta" aria-label="Article metadata">
+      <div class="article-hero__meta-row">
+        <em>Filed under</em>
+        <a href="categories.html#ml-basics">ML Basics</a>
+        <em>on</em>
+        <strong>July 10th, 2026</strong>
+      </div>
+      <div class="article-hero__meta-row">
+        <em>Last updated on</em>
+        <strong>July 16th, 2026</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mountain layers -->
+  <div class="article-hero__mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="220">
+      <path class="mountain-layer" fill="#1e2d52"
+        d="M0,165 C70,148 130,162 200,148 C270,134 330,112 410,102
+           C490,92 550,122 630,112 C710,102 770,128 860,118
+           C940,108 1010,135 1090,125 C1170,115 1260,142 1350,132 L1440,135 L1440,220 L0,220 Z"/>
+      <path class="mountain-layer" fill="#14213d"
+        d="M0,182 C100,165 190,178 300,162 C400,148 500,170 620,160
+           C720,150 820,172 940,162 C1040,152 1150,175 1270,167 L1440,170 L1440,220 L0,220 Z"/>
+      <path class="mountain-layer" fill="#0f1829"
+        d="M0,196 C140,182 250,194 390,180 C510,168 650,188 790,180
+           C920,172 1060,192 1200,184 L1440,186 L1440,220 L0,220 Z"/>
+      <path class="mountain-layer" fill="#0d1117"
+        d="M0,210 C200,200 360,208 550,198 C730,188 920,205 1100,198
+           C1250,192 1370,206 1440,202 L1440,220 L0,220 Z"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ============================================================
+     ARTICLE 3-COLUMN LAYOUT
+============================================================ -->
+<div class="article-layout">
+
+  <!-- ── TOC Left ── -->
+  <aside class="article-toc" aria-label="Table of contents">
+    <h2 class="toc__title">On this page</h2>
+    <ol class="toc__list" role="list">
+      <!-- Populated by article.js -->
+    </ol>
+  </aside>
+
+  <!-- ── Article Body ── -->
+  <main class="article-body" role="main" id="main-content">
+    <article class="article-content" aria-label="Article content">
+
+      <p>A little while ago, I sat down to learn machine learning. I had heard the buzzwords everywhere — <strong>neural networks</strong>, <strong>training data</strong>, <strong>AI models</strong> — but when I actually tried to understand what was happening, I felt completely lost.</p>
+
+      <p>Every explanation either treated me like a PhD student or oversimplified everything into "the computer learns patterns." Neither was helpful. So I went back to first principles. Here's what I found.</p>
+
+      <h2 id="what-is-ml">What is Machine Learning, Really?</h2>
+
+      <p>Traditional programming is about writing explicit rules. If you want a program that identifies spam emails, you write rules:</p>
+      <ul>
+        <li>If the email contains "FREE MONEY", mark as spam</li>
+        <li>If the sender is unknown and the subject is all caps, mark as spam</li>
+        <li>If there are more than 5 links, mark as spam</li>
+      </ul>
+
+      <p>This works — until it doesn't. Spammers adapt. New patterns emerge. Your rules list grows into an unmaintainable monster with thousands of edge cases.</p>
+
+      <p>Machine learning <strong>flips the equation</strong>. Instead of writing the rules yourself, you show the program examples and let it figure out the rules on its own.</p>
+
+      <div class="callout callout--note" role="note" aria-label="Key concept: The core idea of machine learning">
+        <div class="callout__header">
+          <span class="callout__icon" aria-hidden="true">💡</span>
+          <span class="callout__title">The Core Idea</span>
+        </div>
+        <div class="callout__body">
+          <p>Machine learning is a method where a program learns from data to make predictions or decisions — without being explicitly programmed with rules for every scenario.</p>
+        </div>
+      </div>
+
+      <p>Here's how it works for spam detection:</p>
+      <ul>
+        <li>You give the model 100,000 emails — 50,000 spam, 50,000 not spam</li>
+        <li>The model analyses patterns: which words and structures appear in spam vs. real emails</li>
+        <li>After training, it classifies new emails it's never seen before</li>
+      </ul>
+
+      <p>The rules are never written by a human. The machine <em>discovers them from data</em>.</p>
+
+      <h2 id="types-of-ml">The Three Types of Machine Learning</h2>
+
+      <p>Not all ML is the same. There are three main paradigms, each suited for different kinds of problems.</p>
+
+      <h3 id="supervised">1. Supervised Learning</h3>
+
+      <p>This is the most common type. You provide <strong>labelled examples</strong> — inputs paired with correct outputs — and the model learns to map inputs to outputs.</p>
+
+      <p>Think of a teacher grading homework. You show the model a dog photo and say "this is a dog." A cat photo — "this is a cat." After thousands of examples, the model learns to identify animals on its own.</p>
+
+      <ul>
+        <li>Email spam detection (input: email → output: spam/not spam)</li>
+        <li>House price prediction (input: house features → output: price)</li>
+        <li>Image classification (input: image → output: label)</li>
+      </ul>
+
+      <h3 id="unsupervised">2. Unsupervised Learning</h3>
+
+      <p>Here, you give the model data <strong>without any labels</strong>. The model's job is to find structure on its own — clusters, patterns, relationships.</p>
+
+      <p>Imagine handing someone 1,000 news articles with no categories. They might naturally group them into "politics," "sports," "tech" — even without being told to. That's unsupervised learning.</p>
+
+      <ul>
+        <li>Customer segmentation (group similar customers together)</li>
+        <li>Anomaly detection (find unusual patterns)</li>
+        <li>Topic modelling in large document collections</li>
+      </ul>
+
+      <h3 id="reinforcement">3. Reinforcement Learning</h3>
+
+      <p>The model (called an "agent") learns by <strong>interacting with an environment</strong> and receiving rewards or penalties based on its actions.</p>
+
+      <p>It's like training a dog. Treat for good behaviour, nothing for bad. Over time, it learns what gets rewards.</p>
+
+      <p>This is how AlphaGo beat world champions at the game of Go, and how ChatGPT was fine-tuned to be helpful and harmless.</p>
+
+      <div class="callout callout--warning" role="note" aria-label="Caution: Don't overthink boundaries">
+        <div class="callout__header">
+          <span class="callout__icon" aria-hidden="true">⚠️</span>
+          <span class="callout__title">Don't overthink the boundaries</span>
+        </div>
+        <div class="callout__body">
+          <p>In practice, the lines between these categories blur. Many real-world systems use combinations of these approaches. The important thing is to build intuition for each — not to rigidly categorise every algorithm.</p>
+        </div>
+      </div>
+
+      <h2 id="how-it-works">How Does a Machine Actually "Learn"?</h2>
+
+      <p>At the core of most ML algorithms is a simple iterative process:</p>
+
+      <ol>
+        <li><strong>Make a prediction</strong> — the model guesses an output</li>
+        <li><strong>Measure the error</strong> — compare the guess to the right answer</li>
+        <li><strong>Adjust the model</strong> — tweak internal parameters to reduce the error</li>
+        <li><strong>Repeat</strong> — do this thousands or millions of times</li>
+      </ol>
+
+      <p>This process is called <strong>optimization</strong>. The most common algorithm is <strong>gradient descent</strong> (covered in depth in a future article).</p>
+
+      <p>Here's a tiny concrete example — predicting house prices based on size (in square feet):</p>
+
+      <div class="code-block">
+        <div class="code-block__header">
+          <span class="code-block__lang">Python</span>
+          <button class="code-block__copy" aria-label="Copy code to clipboard">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+        <pre><code><span class="token-keyword">import</span> numpy <span class="token-keyword">as</span> np
+<span class="token-keyword">from</span> sklearn.linear_model <span class="token-keyword">import</span> LinearRegression
+
+<span class="token-comment"># Training data: [size in sqft] → [price in $1000s]</span>
+X <span class="token-operator">=</span> np.array([[<span class="token-number">500</span>], [<span class="token-number">800</span>], [<span class="token-number">1200</span>], [<span class="token-number">1500</span>], [<span class="token-number">2000</span>], [<span class="token-number">2500</span>]])
+y <span class="token-operator">=</span> np.array([<span class="token-number">150</span>, <span class="token-number">220</span>, <span class="token-number">310</span>, <span class="token-number">380</span>, <span class="token-number">500</span>, <span class="token-number">620</span>])
+
+<span class="token-comment"># Create and train the model</span>
+model <span class="token-operator">=</span> <span class="token-class">LinearRegression</span>()
+model.<span class="token-function">fit</span>(X, y)
+
+<span class="token-comment"># Predict the price for a 1800 sqft house</span>
+prediction <span class="token-operator">=</span> model.<span class="token-function">predict</span>([[<span class="token-number">1800</span>]])
+<span class="token-function">print</span>(<span class="token-string">f"Predicted price: ${prediction[0]:.0f}k"</span>)
+<span class="token-comment"># → Predicted price: $449k</span></code></pre>
+      </div>
+
+      <p>In just a few lines of Python, we trained a model to predict house prices. The model learned a rule: <em>price ≈ size × 0.248 + 26</em>. We never wrote that rule — the model discovered it from the data.</p>
+
+      <h2 id="real-world">Real-World Applications</h2>
+
+      <p>ML is everywhere. Here's where you're already interacting with it every day:</p>
+
+      <ul>
+        <li>🎵 <strong>Spotify/YouTube recommendations</strong> — predicting what you'll enjoy next</li>
+        <li>📸 <strong>Face ID</strong> — unlocking your phone with your face</li>
+        <li>💊 <strong>Medical imaging</strong> — detecting tumours in X-rays and MRIs</li>
+        <li>🚗 <strong>Self-driving cars</strong> — navigating roads in real-time</li>
+        <li>💬 <strong>Large Language Models</strong> — ChatGPT, Gemini, Claude</li>
+        <li>🛒 <strong>Fraud detection</strong> — flagging suspicious transactions instantly</li>
+      </ul>
+
+      <p>The breadth is remarkable. And what's even more remarkable: underneath all these wildly different applications, the same fundamental ideas apply.</p>
+
+      <div class="callout callout--tip" role="note" aria-label="Tip: Key insight to remember">
+        <div class="callout__header">
+          <span class="callout__icon" aria-hidden="true">✨</span>
+          <span class="callout__title">The universal pattern</span>
+        </div>
+        <div class="callout__body">
+          <p>No matter how complex the ML system — a spam filter, a chess engine, or a large language model — they all boil down to the same loop: make a prediction, measure the error, adjust, repeat.</p>
+        </div>
+      </div>
+
+      <div class="article-divider" aria-hidden="true">✦ ✦ ✦</div>
+
+      <h2 id="what-next">What's Next?</h2>
+
+      <p>Now that you have a solid mental model for what machine learning is, the next step is understanding the math that powers it. Don't be scared — we'll build intuition first, equations second.</p>
+
+      <p>Upcoming articles in the series:</p>
+      <ul>
+        <li>📐 <a href="article.html">Linear Algebra for ML</a> — vectors, matrices, and why they matter</li>
+        <li>🔥 <a href="article.html">How Neural Networks Work</a> — building one from scratch</li>
+        <li>🐍 <a href="article.html">Setting Up Your Python ML Environment</a> — NumPy, Pandas, Jupyter</li>
+        <li>📉 <a href="article.html">Gradient Descent Explained</a> — how models actually learn</li>
+      </ul>
+
+      <p>The journey is just beginning. Let's build something real.</p>
+
+    </article>
+
+    <!-- Article Navigation -->
+    <nav class="article-nav" aria-label="Article navigation">
+      <span class="article-nav__item article-nav__item--disabled" aria-hidden="true">
+        <span class="article-nav__label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Previous
+        </span>
+        <span class="article-nav__title">No previous article</span>
+      </span>
+
+      <a href="article.html" class="article-nav__item article-nav__item--next" aria-label="Read next article: How Neural Networks Actually Work">
+        <span class="article-nav__label">
+          Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+        <span class="article-nav__title">How Neural Networks Actually Work — No Black Box</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- ── Like Counter Right ── -->
+  <aside class="article-like-counter" aria-label="Article likes">
+    <button class="like-btn" id="like-btn" aria-label="Like this article" aria-pressed="false">
+      <span class="like-btn-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </span>
+    </button>
+    <span class="like-count" id="like-count" aria-live="polite" aria-atomic="true">1,842</span>
+  </aside>
+
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__logo">
+      Wissen<span style="background:linear-gradient(120deg,var(--purple-500),var(--pink-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">.AI</span>
+    </div>
+    <p class="footer__desc">Learning AI/ML from scratch, one article at a time.</p>
+    <nav class="footer__links" aria-label="Footer navigation">
+      <a href="index.html"      class="footer__link">Home</a>
+      <a href="categories.html" class="footer__link">Categories</a>
+      <a href="index.html#about" class="footer__link">About</a>
+    </nav>
+    <p class="footer__copy">© 2026 Wissen.AI &middot; Built with curiosity ❤️</p>
+  </div>
+</footer>
+
+<script src="scripts/main.js"></script>
+<script src="scripts/article.js"></script>
+</body>
+</html>

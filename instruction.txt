@@ -1,0 +1,4 @@
+To add a new article — copy article.html,
+update the article-id meta tag, hero content, and body.
+Add the card to index.html and categories.html. The TOC, 
+like counter, and scroll progress all work automatically!
